@@ -24,7 +24,7 @@ void administracao(void) {
         switch(opcao) {
             case 1:
                 printf("A abrir admissao de utente...\n");
-                if (totalUtentes < 25) {
+                if (totalUtentes <= 25) {
                     int novoId;
                     printf("Digite o ID unico do utente (ex: Numero SNS):\n");
                     scanf("%d", &novoId);
@@ -37,14 +37,21 @@ void administracao(void) {
                         }
                     }
                     if(repetido == 1) {
-                        printf("\n[ERRO]: Ja existe um utente com este ID.\n");
+                        printf("\n[ERRO]: Já existe um utente com este ID.\n");
                     } else {
                         listaUtentes[totalUtentes].id = novoId;
 
-                        printf("Digite o Nome Completo:\n");
+                        printf("\n**********************************************\n");
+                        printf("\n**********************************************\n");
+                        printf("\n*********** Registo Utente *************\n");
+                        printf("\n**********************************************\n");
+                        printf("\n**********************************************\n");
+
+
+                        printf("Insira o Nome Completo :\n");
                         scanf(" %[^\n]", listaUtentes[totalUtentes].nome);     //o espaço antes do % descarta o \n que ficou no buffer
 
-                        printf("Digite a Idade:\n");
+                        printf("Insira a idade do utente\n");
                         scanf("%d", &listaUtentes[totalUtentes].idade);
                         while (listaUtentes[totalUtentes].idade < 0 || listaUtentes[totalUtentes].idade > 120){
                             printf("[ERRO]: Idade invalida. Digite novamente:\n");
@@ -71,13 +78,13 @@ void administracao(void) {
                         printf("\nUtente admitido com sucesso! Estado: Aguarda Triagem\n");
                     }
                 } else {
-                    printf("\nVai ser reencaminhado para o hospital.\n");
+                    printf("\nVai ser reencaminhado para outro hospital ou centro de saude.\n");
                 }
                 {
                 int continuar;
                 printf("\n Digite 0 para voltar ao menu:");
                 scanf("%d",&continuar);  
-                }             //Criei a variavel continuar, para conseguit continuar
+                }             //Criei a variavel continuar, para conseguir continuar
                 break;
             case 2:
                 printf("A listar utentes ativos...\n");
