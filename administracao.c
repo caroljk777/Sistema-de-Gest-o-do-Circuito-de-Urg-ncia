@@ -1,8 +1,8 @@
 #include "header.h"
 
 //Vetor que guarda até 25 utentes e o contador de quantos já lá estão
-static Utente listaUtentes[25];
-static int totalUtentes = 0;
+Utente listaUtentes[25];
+int totalUtentes = 0;
 
 void administracao(void) {
     int opcao;
@@ -46,17 +46,29 @@ void administracao(void) {
 
                         printf("Digite a Idade:\n");
                         scanf("%d", &listaUtentes[totalUtentes].idade);
+                        while (listaUtentes[totalUtentes].idade < 0 || listaUtentes[totalUtentes].idade > 120){
+                            printf("[ERRO]: Idade invalida. Digite novamente:\n");
+                            scanf("%d", &listaUtentes[totalUtentes].idade);
+                        }
 
-                        printf("Canal de Proveniencia (1-4):\n");
-                        scanf("%d", &listaUtentes[totalUtentes].canal); //especificar o canal - 1 - sns 2- ambulancia 3 - referencia 
-                                                                        //de medico do centro de saude 4 - iniciativa propria (switch case)
+                        do {
+                            printf("Canal de Proveniencia:\n");
+                            printf("1 - SNS 24\n");
+                            printf("2 - Ambulancia\n");
+                            printf("3 - Referencia de medico do centro de saude\n");
+                            printf("4 - Iniciativa propria\n");
+                            printf("Escolha: ");
+                            scanf("%d", &listaUtentes[totalUtentes].canal); 
+                        } while (listaUtentes[totalUtentes].canal < 1 || listaUtentes[totalUtentes].canal > 4);
 
-                        printf("Hora de admissao (HH MM):\n"); //mudar isto HH MM
-                        scanf("%d %d", &listaUtentes[totalUtentes].hora, &listaUtentes[totalUtentes].minuto);
+                        do{
+                            printf("Hora de admissao (HH MM):\n"); 
+                            scanf("%d %d", &listaUtentes[totalUtentes].hora, &listaUtentes[totalUtentes].minuto);
+                        } while (listaUtentes[totalUtentes].hora < 0 || listaUtentes[totalUtentes].hora > 23 || listaUtentes[totalUtentes].minuto < 0 || listaUtentes[totalUtentes].minuto > 59);
 
-                        strcpy(listaUtentes[totalUtentes].estado, "Aguarda Triagem");
+                        listaUtentes[totalUtentes].estado = AGUARDA_TRIAGEM;
                         totalUtentes++;
-                        printf("\nUtente admitido com sucesso! Estado: Aguarda Triagem");
+                        printf("\nUtente admitido com sucesso! Estado: Aguarda Triagem\n");
                     }
                 } else {
                     printf("\nVai ser reencaminhado para o hospital.\n");
@@ -72,7 +84,7 @@ void administracao(void) {
                 {
                     int contador = 0;
                     for (int i = 0; i < totalUtentes; i++) {
-                        if (strcmp(listaUtentes[i].estado, "Alta Medica") != 0) {
+                        if (listaUtentes[i].estado != ALTA_MEDICA) {
                             printf("ID: %d | Nome: %s | Hora de Entrada: %02d:%02d\n", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].hora, listaUtentes[i].minuto);
                             contador++;
                         }
@@ -93,7 +105,7 @@ void administracao(void) {
                 {
                     int contador = 0;
                     for(int i = 0; i < totalUtentes; i++) {
-                        if(strcmp(listaUtentes[i].estado, "Alta Medica") == 0){
+                        if(listaUtentes[i].estado == ALTA_MEDICA) {
                             printf("ID: %d | Nome: %s | Hora de Entrada: %02d:%02d\n", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].hora, listaUtentes[i].minuto);
                             contador++;
                         }

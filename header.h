@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define AGUARDA_TRIAGEM 0
+#define ALTA_MEDICA 1
+
 //Estrutura do Utente
 typedef struct {
     int id;
@@ -13,8 +16,11 @@ typedef struct {
     int canal;
     int hora;
     int minuto;
-    char estado[50];
+    char estado;
 } Utente;
+
+extern Utente listaUtentes[25];
+extern int totalUtentes;
 
 void menuPrincipal(void);
 void administracao(void);
