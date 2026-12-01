@@ -4,6 +4,32 @@
 Utente listaUtentes[25];
 int totalUtentes = 0;
 
+// NOVO: limpa o que sobrou no buffer
+void limparBuffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+// NOVO: substitui o scanf("%d"). So devolve quando for um inteiro valido
+int lerInteiro(void) {
+    int valor;
+    char extra;
+    int lidos;
+
+    while (1) {
+        extra = 'x';
+        lidos = scanf("%d%c", &valor, &extra);
+
+        if (extra != '\n') {
+            limparBuffer();
+        }
+        if (lidos == 2 && extra == '\n') {
+            return valor;
+        }
+        printf("[ERRO]: Introduza apenas um numero inteiro: ");
+    }
+}
+
 void administracao(void) {
     int opcao;
 
@@ -13,21 +39,25 @@ void administracao(void) {
         printf("\n**********************************************\n");
         printf("\n*********** PERFIL ADMINISTRACAO *************\n");
         printf("\n**********************************************\n");
-        printf("\n**********************************************\n");
+        printf("\n**********************************************\n\n\n");
         printf("1 - Admitir Novo Utente\n");
         printf("2 - Listar Utentes Ativos\n");
         printf("3 - Listar Utentes com Alta\n");
         printf("0 - Voltar ao Menu Principal\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
-        
+        opcao = lerInteiro();                                   // ALTERADO
+
         switch(opcao) {
             case 1:
                 printf("A abrir admissao de utente...\n");
-                if (totalUtentes <= 25) {
+                if (totalUtentes < 25) {                        // ALTERADO (era <=)
                     int novoId;
-                    printf("Digite o ID unico do utente (ex: Numero SNS):\n");
-                    scanf("%d", &novoId);
+                    printf("Digite o numero de utente do SNS (9 digitos):\n");   // ALTERADO
+                    novoId = lerInteiro();                      // ALTERADO
+                    while (novoId < 100000000 || novoId > 999999999) {          // NOVO
+                        printf("[ERRO]: O numero tem de ter 9 digitos. Digite novamente:\n");
+                        novoId = lerInteiro();
+                    }
 
                     //verificação se o ID já existe
                     int repetido = 0;
@@ -52,10 +82,10 @@ void administracao(void) {
                         scanf(" %[^\n]", listaUtentes[totalUtentes].nome);     //o espaço antes do % descarta o \n que ficou no buffer
 
                         printf("Insira a idade do utente\n");
-                        scanf("%d", &listaUtentes[totalUtentes].idade);
+                        listaUtentes[totalUtentes].idade = lerInteiro();       // ALTERADO
                         while (listaUtentes[totalUtentes].idade < 0 || listaUtentes[totalUtentes].idade > 120){
                             printf("[ERRO]: Idade invalida. Digite novamente:\n");
-                            scanf("%d", &listaUtentes[totalUtentes].idade);
+                            listaUtentes[totalUtentes].idade = lerInteiro();   // ALTERADO
                         }
 
                         do {
@@ -65,12 +95,15 @@ void administracao(void) {
                             printf("3 - Referencia de medico do centro de saude\n");
                             printf("4 - Iniciativa propria\n");
                             printf("Escolha: ");
-                            scanf("%d", &listaUtentes[totalUtentes].canal); 
+                            listaUtentes[totalUtentes].canal = lerInteiro();   // ALTERADO
                         } while (listaUtentes[totalUtentes].canal < 1 || listaUtentes[totalUtentes].canal > 4);
 
                         do{
-                            printf("Hora de admissao (HH MM):\n"); 
-                            scanf("%d %d", &listaUtentes[totalUtentes].hora, &listaUtentes[totalUtentes].minuto);
+                            printf("Hora de admissao:\n");                     // ALTERADO
+                            printf("Hora (0-23): ");                           // ALTERADO
+                            listaUtentes[totalUtentes].hora = lerInteiro();    // ALTERADO
+                            printf("Minuto (0-59): ");                         // ALTERADO
+                            listaUtentes[totalUtentes].minuto = lerInteiro();  // ALTERADO
                         } while (listaUtentes[totalUtentes].hora < 0 || listaUtentes[totalUtentes].hora > 23 || listaUtentes[totalUtentes].minuto < 0 || listaUtentes[totalUtentes].minuto > 59);
 
                         listaUtentes[totalUtentes].estado = AGUARDA_TRIAGEM;
@@ -83,7 +116,7 @@ void administracao(void) {
                 {
                 int continuar;
                 printf("\n Digite 0 para voltar ao menu:");
-                scanf("%d",&continuar);  
+                continuar = lerInteiro();                                      // ALTERADO
                 }             //Criei a variavel continuar, para conseguir continuar
                 break;
             case 2:
@@ -103,9 +136,9 @@ void administracao(void) {
                 {
                     int continuar;
                     printf("\nDigite 0 para voltar ao menu:");
-                    scanf("%d", &continuar);
+                    continuar = lerInteiro();                                  // ALTERADO
                 }
-                
+
                 break;
             case 3:
                 printf("A listar utentes com alta...\n");
@@ -124,13 +157,13 @@ void administracao(void) {
                 {
                     int continuar;
                     printf("\nDigite 0 para voltar ao menu");
-                    scanf("%d", &continuar);
+                    continuar = lerInteiro();                                  // ALTERADO
                 }
                 break;
             case 0:
                //aqui vai apenas voltar ao menu principal, esse é o motivo pelo qual n existe printf
                 break;
-            default:        
+            default:
                 printf("Opção inválida. Tente novamente.\n");
         }
     } while(opcao != 0);
