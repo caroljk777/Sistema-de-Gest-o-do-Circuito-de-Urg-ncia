@@ -5,22 +5,52 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Estados
 #define AGUARDA_TRIAGEM 0
 #define ALTA_MEDICA 1
+#define EM_TRIAGEM 2
+#define AGUARDA_CONSULTA 3
+#define SALA_EMERGENCIA 4
+#define EM_CONSULTA 5
+#define SALA_OBSERVACAO 6
 
 //Estrutura do Utente
-typedef struct {
+typedef struct Utente{
     int id;
     char nome[100];
     int idade;
     int canal;
     int hora;
     int minuto;
-    char estado;
-} Utente;
+    int estado;
+    // Enfermagem
+    float temperatura;
+    int spo2;
+    int fc;
+    int horaTriagem, minutoTriagem;
+    int cor;
+    int horaEmergencia, minutoEmergencia;
+    // Medico
+    int horaChamada, minutoChamada;
+    int horaObservacao, minutoObservacao;
+    int horaAlta, minutoAlta;
+} utente;
 
-extern Utente listaUtentes[25];
+typedef struct Pulseira{
+    int vermelha;
+    int laranja;
+    int amarela;
+    int verde;
+}pulseira;
+
+
+extern utente listaUtentes[25];
 extern int totalUtentes;
+
+// Funcoes de leitura (definidas no main.c)
+void limparBuffer(void);
+int lerInteiro(void);
+float lerDecimal(void);
 
 void menuPrincipal(void);
 void administracao(void);
