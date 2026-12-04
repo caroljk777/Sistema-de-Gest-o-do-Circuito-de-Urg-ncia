@@ -11,7 +11,7 @@ void limparBuffer(void) {
 }
 
 // NOVO: substitui o scanf("%d"). So devolve quando for um inteiro valido
-int lerInteiro(void) {
+int lerInteiro(void) {// ver isto e tirar o void
     int valor;
     char extra;
     int lidos;
@@ -50,7 +50,7 @@ void administracao(void) {
         switch(opcao) {
             case 1:
                 printf("A abrir admissao de utente...\n");
-                if (totalUtentes < 25) {                        // ALTERADO (era <=)
+                if (totalUtentes < 26) {                        // ALTERADO (era <= e tive de mudar pq no vetor se fosse <=25 ia ler só 24)
                     int novoId;
                     printf("Digite o numero de utente do SNS (9 digitos):\n");   // ALTERADO
                     novoId = lerInteiro();                      // ALTERADO
@@ -109,7 +109,7 @@ void administracao(void) {
                         listaUtentes[totalUtentes].estado = AGUARDA_TRIAGEM;
                         totalUtentes++;
                         printf("\nUtente admitido com sucesso! Estado: Aguarda Triagem\n");
-                    }
+                    }   
                 } else {
                     printf("\nVai ser reencaminhado para outro hospital ou centro de saude.\n");
                 }

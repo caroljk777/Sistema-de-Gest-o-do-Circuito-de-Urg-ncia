@@ -2,7 +2,6 @@
 
 #include "header.h"
 
-
 void enfermagem(void) {
     printf("Menu Enfermagem (em construcao)...\n");
 }
