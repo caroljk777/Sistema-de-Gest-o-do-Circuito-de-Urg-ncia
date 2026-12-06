@@ -35,6 +35,9 @@ void pausar(void) {
     (void)lerInteiro();
 }
 
+//novo
+//FUNCAO DAS PESQUISAS EM FALTA
+
 void mostrarFicha(utente u) {
     printf("\n----------- Ficha do Utente -----------\n");
     printf("ID:        %d\n", u.id);
@@ -44,8 +47,6 @@ void mostrarFicha(utente u) {
     printf("Entrada:   %02d:%02d\n", u.hora, u.minuto);
     printf("---------------------------------------\n");
 }
-//novo
-//FUNCAO DAS PESQUISAS EM FALTA
 void pesquisarPorId(void) {
     printf("ID a pesquisar: ");
     int id = lerInteiro();
@@ -64,6 +65,7 @@ void pesquisarPorNome(void) {
     printf("Nome completo: ");
     scanf(" %99[^\n]", nome);
     limparBuffer();
+
 
     int encontrado = 0;
     for (int i = 0; i < totalUtentes; i++) {
@@ -99,7 +101,7 @@ void administracao(void) {
         switch(opcao) {
             case 1:
                 printf("A abrir admissao de utente...\n");
-                if (totalUtentes < 26) {                        // ALTERADO (era <= e tive de mudar pq no vetor se fosse <=25 ia ler só 24)
+                if (totalUtentes < 26) {            //ver isto!!            // ALTERADO (era <= e tive de mudar pq no vetor se fosse <=25 ia ler só 24)
                     int novoId;
                     printf("Digite o numero de utente do SNS (9 digitos):\n");   // ALTERADO
                     novoId = lerInteiro();                      // ALTERADO
@@ -128,7 +130,8 @@ void administracao(void) {
 
 
                         printf("Insira o Nome Completo :\n");
-                        scanf(" %[^\n]", listaUtentes[totalUtentes].nome);     //o espaço antes do % descarta o \n que ficou no buffer
+                        scanf(" %99[^\n]", listaUtentes[totalUtentes].nome);
+                        limparBuffer();   
 
                         printf("Insira a idade do utente\n");
                         listaUtentes[totalUtentes].idade = lerInteiro();       // ALTERADO
@@ -162,11 +165,7 @@ void administracao(void) {
                 } else {
                     printf("\nVai ser reencaminhado para outro hospital ou centro de saude.\n");
                 }
-                {
-                int continuar;
-                printf("\n Digite 0 para voltar ao menu:");
-                continuar = lerInteiro();                                      // ALTERADO
-                }             //Criei a variavel continuar, para conseguir continuar
+                pausar();
                 break;
             case 2:
                 printf("A listar utentes ativos...\n");
@@ -182,12 +181,7 @@ void administracao(void) {
                         printf("Nenhum utente ativo de momento.\n");
                     }
                 }
-                {
-                    int continuar;
-                    printf("\nDigite 0 para voltar ao menu:");
-                    continuar = lerInteiro();                                  // ALTERADO
-                }
-
+                pausar();
                 break;
             case 3:
                 printf("A listar utentes com alta...\n");
@@ -203,11 +197,7 @@ void administracao(void) {
                         printf("Nenhum utente com alta registado.\n");
                     }
                 }
-                {
-                    int continuar;
-                    printf("\nDigite 0 para voltar ao menu");
-                    continuar = lerInteiro();                                  // ALTERADO
-                }
+                pausar();
                 break;
             case 4:
                 pesquisarPorId();
@@ -222,7 +212,7 @@ void administracao(void) {
                //aqui vai apenas voltar ao menu principal, esse é o motivo pelo qual n existe printf
                 break;
             default:
-                printf("Opção inválida. Tente novamente.\n");
+                printf("Opçao invalida. Tente novamente.\n");
         }
     } while(opcao != 0);
 }

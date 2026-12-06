@@ -6,10 +6,10 @@ void menuPrincipal(void) {
     do {
         system("clear"); // para limpar o ecra (só funciona no meu mac, tens de alterar) 
         printf("\n=== MENU PRINCIPAL ===\n");
-        printf("1 - Administração\n");
+        printf("1 - Administraçao\n");
         printf("2 - Enfermagem\n");
-        printf("3 - Médico\n");
-        printf("4 - Gestão\n");
+        printf("3 - Medico\n");
+        printf("4 - Gestao\n");
         printf("5 - Sair\n");
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
@@ -31,7 +31,7 @@ void menuPrincipal(void) {
                 printf("Final de turno, a sair..\n");
                 break;
             default:        
-                printf("Opção inválida. Tente novamente.\n");
+                printf("Opção invalida. Tente novamente.\n");
         }
     } while(opcao != 5);
 }
