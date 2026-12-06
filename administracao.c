@@ -1,7 +1,7 @@
 #include "header.h"
 
 //Vetor que guarda até 25 utentes e o contador de quantos já lá estão
-Utente listaUtentes[25];
+utente listaUtentes[25];
 int totalUtentes = 0;
 
 // NOVO: limpa o que sobrou no buffer
@@ -30,6 +30,53 @@ int lerInteiro(void) {// ver isto e tirar o void
     }
 }
 
+void pausar(void) {
+    printf("\nDigite 0 para voltar ao menu: ");
+    (void)lerInteiro();
+}
+
+void mostrarFicha(utente u) {
+    printf("\n----------- Ficha do Utente -----------\n");
+    printf("ID:        %d\n", u.id);
+    printf("Nome:      %s\n", u.nome);
+    printf("Idade:     %d\n", u.idade);
+    printf("Canal:     %d\n", u.canal);
+    printf("Entrada:   %02d:%02d\n", u.hora, u.minuto);
+    printf("---------------------------------------\n");
+}
+//novo
+//FUNCAO DAS PESQUISAS EM FALTA
+void pesquisarPorId(void) {
+    printf("ID a pesquisar: ");
+    int id = lerInteiro();
+
+    for (int i = 0; i < totalUtentes; i++) {
+        if (listaUtentes[i].id == id) {
+            mostrarFicha(listaUtentes[i]);
+            return;
+        }
+    }
+    printf("Utente nao encontrado.\n");
+}
+
+void pesquisarPorNome(void) {
+    char nome[100];
+    printf("Nome completo: ");
+    scanf(" %99[^\n]", nome);
+    limparBuffer();
+
+    int encontrado = 0;
+    for (int i = 0; i < totalUtentes; i++) {
+        if (strcmp(listaUtentes[i].nome, nome) == 0) {
+            mostrarFicha(listaUtentes[i]);
+            encontrado = 1;
+        }
+    }
+    if (!encontrado) {
+        printf("Nenhum utente com esse nome.\n");
+    }
+}
+
 void administracao(void) {
     int opcao;
 
@@ -43,7 +90,9 @@ void administracao(void) {
         printf("1 - Admitir Novo Utente\n");
         printf("2 - Listar Utentes Ativos\n");
         printf("3 - Listar Utentes com Alta\n");
-        printf("0 - Voltar ao Menu Principal\n");
+        printf("4 - Pesquisar por ID\n");
+        printf("5 - Pesquisar por Nome Completo\n");    //novo
+        printf("0 - Voltar ao Menu Principal\n");        //novo
         printf("Escolha uma opcao: ");
         opcao = lerInteiro();                                   // ALTERADO
 
@@ -67,7 +116,7 @@ void administracao(void) {
                         }
                     }
                     if(repetido == 1) {
-                        printf("\n[ERRO]: Já existe um utente com este ID.\n");
+                        printf("\n[ERRO]: Ja existe um utente com este ID.\n");
                     } else {
                         listaUtentes[totalUtentes].id = novoId;
 
@@ -160,6 +209,15 @@ void administracao(void) {
                     continuar = lerInteiro();                                  // ALTERADO
                 }
                 break;
+            case 4:
+                pesquisarPorId();
+                pausar();
+                break;
+            case 5:
+                pesquisarPorNome();
+                pausar();
+                break;
+                
             case 0:
                //aqui vai apenas voltar ao menu principal, esse é o motivo pelo qual n existe printf
                 break;

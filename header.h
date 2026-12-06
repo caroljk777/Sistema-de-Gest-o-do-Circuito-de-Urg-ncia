@@ -52,6 +52,11 @@ void limparBuffer(void);
 int lerInteiro(void);
 float lerDecimal(void);
 
+void pausar(void);             // novo
+void mostrarFicha(utente u);   // novo
+void pesquisarPorId(void);     // novo
+void pesquisarPorNome(void);   // novo
+
 void menuPrincipal(void);
 void administracao(void);
 void enfermagem(void);
