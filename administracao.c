@@ -4,29 +4,74 @@
 utente listaUtentes[25];
 int totalUtentes = 0;
 
-// NOVO: limpa o que sobrou no buffer
-void limparBuffer(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
+void imprimirEstadoutente(int estado) {
+    switch(estado) {
+        case AGUARDA_TRIAGEM:
+            printf("Aguarda Triagem");
+            break;
+        case ALTA_MEDICA:
+            printf("Alta Medica");
+            break;
+        case EM_TRIAGEM:
+            printf("Em Triagem");
+            break;
+        case AGUARDA_CONSULTA:
+            printf("Aguarda Consulta");
+            break;
+        case SALA_EMERGENCIA:
+            printf("Sala Emergencia");
+            break;
+        case EM_CONSULTA:
+            printf("Em Consulta");
+            break;
+        case SALA_OBSERVACAO:
+            printf("Sala Observacao");
+            break;
+        default:
+            printf("Não indetificado?");
+    }
 }
 
-// NOVO: substitui o scanf("%d"). So devolve quando for um inteiro valido
-int lerInteiro(void) {// ver isto e tirar o void
-    int valor;
-    char extra;
-    int lidos;
+void imprimirCanal(int canal) {
+    switch(canal) {
+        case 1:
+            printf("SNS 24");
+            break;
+        case 2:
+            printf("Ambulancia");
+            break;
+        case 3:
+            printf("Referencia de medico do centro de saude");
+            break;
+        case 4:
+            printf("Iniciativa propria");
+            break;
+        default:
+            printf("Não indetificado?");
+    }
+}
 
-    while (1) {
-        extra = 'x';
-        lidos = scanf("%d%c", &valor, &extra);
+void listarTabela(int comAlta) {
+    int contador = 0;
 
-        if (extra != '\n') {
-            limparBuffer();
+    printf("%-12s %-30s %-6s %-8s %s\n", "ID", "Nome", "Idade", "Entrada", "Estado");
+    printf("------------------------------------------------------------------------------------\n");
+    for (int i = 0; i < totalUtentes; i++) {
+        int temAlta = (listaUtentes[i].estado == ALTA_MEDICA);
+        if (temAlta == comAlta) {
+            printf("%-12d %-30s %-6d %02d:%02d    ", listaUtentes[i].id, listaUtentes[i].nome,
+                   listaUtentes[i].idade, listaUtentes[i].hora, listaUtentes[i].minuto);
+            imprimirEstado(listaUtentes[i].estado);
+            printf("\n");
+            contador++;
         }
-        if (lidos == 2 && extra == '\n') {
-            return valor;
+    }
+    if (contador == 0) {
+        if (comAlta) {
+            printf("Nenhum utente com alta registado.\n");
+        } else {
+            printf("Nenhum utente ativo de momento.\n");
         }
-        printf("[ERRO]: Introduza apenas um numero inteiro: ");
     }
 }
 
@@ -101,7 +146,7 @@ void administracao(void) {
         switch(opcao) {
             case 1:
                 printf("A abrir admissao de utente...\n");
-                if (totalUtentes < 26) {            //ver isto!!            // ALTERADO (era <= e tive de mudar pq no vetor se fosse <=25 ia ler só 24)
+                if (totalUtentes < 26) {                        // ALTERADO (era <= e tive de mudar pq no vetor se fosse <=25 ia ler só 24)
                     int novoId;
                     printf("Digite o numero de utente do SNS (9 digitos):\n");   // ALTERADO
                     novoId = lerInteiro();                      // ALTERADO
@@ -130,8 +175,7 @@ void administracao(void) {
 
 
                         printf("Insira o Nome Completo :\n");
-                        scanf(" %99[^\n]", listaUtentes[totalUtentes].nome);
-                        limparBuffer();
+                        scanf(" %[^\n]", listaUtentes[totalUtentes].nome);     //o espaço antes do % descarta o \n que ficou no buffer
 
                         printf("Insira a idade do utente\n");
                         listaUtentes[totalUtentes].idade = lerInteiro();       // ALTERADO
