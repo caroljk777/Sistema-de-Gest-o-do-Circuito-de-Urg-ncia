@@ -83,7 +83,7 @@ void administracao(void) {
     int opcao;
 
     do {
-        system("clear"); //apenas no mac- colocar cls dps no codeblocks
+        system("cls"); //apenas no mac- colocar cls dps no codeblocks
         printf("\n**********************************************\n");
         printf("\n**********************************************\n");
         printf("\n*********** PERFIL ADMINISTRACAO *************\n");
@@ -121,7 +121,7 @@ void administracao(void) {
                         printf("\n[ERRO]: Ja existe um utente com este ID.\n");
                     } else {
                         listaUtentes[totalUtentes].id = novoId;
-
+                        system("cls");
                         printf("\n**********************************************\n");
                         printf("\n**********************************************\n");
                         printf("\n*********** Registo Utente *************\n");
@@ -131,7 +131,7 @@ void administracao(void) {
 
                         printf("Insira o Nome Completo :\n");
                         scanf(" %99[^\n]", listaUtentes[totalUtentes].nome);
-                        limparBuffer();   
+                        limparBuffer();
 
                         printf("Insira a idade do utente\n");
                         listaUtentes[totalUtentes].idade = lerInteiro();       // ALTERADO
@@ -141,6 +141,7 @@ void administracao(void) {
                         }
 
                         do {
+                            system("cls");
                             printf("Canal de Proveniencia:\n");
                             printf("1 - SNS 24\n");
                             printf("2 - Ambulancia\n");
@@ -161,7 +162,7 @@ void administracao(void) {
                         listaUtentes[totalUtentes].estado = AGUARDA_TRIAGEM;
                         totalUtentes++;
                         printf("\nUtente admitido com sucesso! Estado: Aguarda Triagem\n");
-                    }   
+                    }
                 } else {
                     printf("\nVai ser reencaminhado para outro hospital ou centro de saude.\n");
                 }
@@ -207,7 +208,7 @@ void administracao(void) {
                 pesquisarPorNome();
                 pausar();
                 break;
-                
+
             case 0:
                //aqui vai apenas voltar ao menu principal, esse é o motivo pelo qual n existe printf
                 break;

@@ -44,6 +44,9 @@ typedef struct Pulseira{
 }pulseira;
 
 
+//***********VER A QUESTAO DAS TABELAS *************/
+
+
 extern utente listaUtentes[25];
 extern int totalUtentes;
 
