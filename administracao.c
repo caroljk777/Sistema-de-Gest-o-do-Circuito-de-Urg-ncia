@@ -4,7 +4,7 @@
 utente listaUtentes[25];
 int totalUtentes = 0;
 
-void imprimirEstadoutente(int estado) {
+void imprimirEstado(int estado) {
     switch(estado) {
         case AGUARDA_TRIAGEM:
             printf("Aguarda Triagem");
@@ -75,10 +75,6 @@ void listarTabela(int comAlta) {
     }
 }
 
-void pausar(void) {
-    printf("\nDigite 0 para voltar ao menu: ");
-    (void)lerInteiro();
-}
 
 //novo
 //FUNCAO DAS PESQUISAS EM FALTA

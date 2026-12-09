@@ -58,10 +58,12 @@ extern int totalUtentes;
 
 // Funcoes de leitura (definidas no main.c)
 void limparBuffer(void);
+void limparEcra(void);
 int lerInteiro(void);
 float lerDecimal(void);
 
-void pausar(void);             // novo
+void pausar(void);  
+void imprimirEstado(int estado);           // novo
 void mostrarFicha(utente u);   // novo
 void pesquisarPorId(void);     // novo
 void pesquisarPorNome(void);   // novo
