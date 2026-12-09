@@ -14,6 +14,12 @@
 #define EM_CONSULTA 5
 #define SALA_OBSERVACAO 6
 
+#define COR_VERMELHO 0
+#define COR_LARANJA 1
+#define COR_AMARELO 2
+#define COR_VERDE 3
+
+
 //Estrutura do Utente
 typedef struct Utente{
     int id;
