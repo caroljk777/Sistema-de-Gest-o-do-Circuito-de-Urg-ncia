@@ -4,7 +4,7 @@ void menuPrincipal(void) {
     int opcao;
 
     do {
-        system("cls"); // para limpar o ecra (só funciona no meu mac, tens de alterar)
+        limparEcra();
         printf("\n=== MENU PRINCIPAL ===\n");
         printf("1 - Administracao\n");
         printf("2 - Enfermagem\n");
@@ -12,8 +12,7 @@ void menuPrincipal(void) {
         printf("4 - Gestao\n");
         printf("5 - Sair\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
-
+        opcao = lerInteiro();
         switch(opcao) {
             case 1:
                 administracao(); // Entra no ficheiro administracao.c
@@ -31,7 +30,8 @@ void menuPrincipal(void) {
                 printf("Final de turno, a sair..\n");
                 break;
             default:
-                printf("Opção invalida. Tente novamente.\n");
+                printf("Opcao invalida. Tente novamente.\n");
+                pausar();
         }
     } while(opcao != 5);
 }

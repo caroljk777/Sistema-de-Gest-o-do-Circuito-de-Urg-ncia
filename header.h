@@ -50,9 +50,6 @@ typedef struct Pulseira{
 }pulseira;
 
 
-//***********VER A QUESTAO DAS TABELAS *************/
-
-
 extern utente listaUtentes[25];
 extern int totalUtentes;
 
@@ -63,10 +60,10 @@ int lerInteiro(void);
 float lerDecimal(void);
 
 void pausar(void);  
-void imprimirEstado(int estado);           // novo
-void mostrarFicha(utente u);   // novo
-void pesquisarPorId(void);     // novo
-void pesquisarPorNome(void);   // novo
+void imprimirEstado(int estado);           
+void mostrarFicha(utente u);   
+void pesquisarPorId(void);     
+void pesquisarPorNome(void);  
 
 void menuPrincipal(void);
 void administracao(void);

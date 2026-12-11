@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "header.h"
 
-// Limpa o que sobrou no buffer do teclado (o buffer é o lixo mariana)
 void limparBuffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);

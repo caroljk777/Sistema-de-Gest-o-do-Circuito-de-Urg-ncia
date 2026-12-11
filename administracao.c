@@ -62,7 +62,9 @@ void listarTabela(int comAlta) {
     for (int i = 0; i < totalUtentes; i++) {
         int temAlta = (listaUtentes[i].estado == ALTA_MEDICA);
         if (temAlta == comAlta) {
-            printf("ID: %d | Nome: %s | Hora de Entrada: %02d:%02d\n", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].hora, listaUtentes[i].minuto);
+            printf("ID: %d | Nome: %s | Hora de Entrada: %02d:%02d | Estado: \n", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].hora, listaUtentes[i].minuto);
+            imprimirEstado(listaUtentes[i].estado);
+            printf("\n");
             contador++;
         }
     }
@@ -244,6 +246,7 @@ void administracao(void) {
                 break;
             default:
                 printf("Opcao invalida. Tente novamente.\n");
+                pausar();
         }
     } while(opcao != 0);
 }
