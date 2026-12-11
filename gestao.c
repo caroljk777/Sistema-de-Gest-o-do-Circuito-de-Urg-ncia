@@ -96,6 +96,8 @@ void analiseCronologica(void) {
             // emergencia (so vermelhos)
             if (triado == 1 && cor == COR_VERMELHO) {
                 printf("Emergencia: %02d:%02d\n", listaUtentes[i].horaEmergencia, listaUtentes[i].minutoEmergencia);
+                somaConsulta = somaConsulta + (listaUtentes[i].horaEmergencia * 60 + listaUtentes[i].minutoEmergencia) - minAdmissao;
+                nConsulta++;
             } else {
                 printf("Emergencia: --:--\n");
             }

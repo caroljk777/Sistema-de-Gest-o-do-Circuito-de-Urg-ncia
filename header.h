@@ -42,12 +42,6 @@ typedef struct Utente{
     int horaAlta, minutoAlta;
 } utente;
 
-typedef struct Pulseira{
-    int vermelha;
-    int laranja;
-    int amarela;
-    int verde;
-}pulseira;
 
 
 extern utente listaUtentes[25];

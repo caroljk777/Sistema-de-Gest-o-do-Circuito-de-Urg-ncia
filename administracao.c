@@ -30,7 +30,7 @@ void imprimirEstado(int estado) {
             printf("Sala Observacao");
             break;
         default:
-            printf("Nao indetificado");
+            printf("Nao indentificado");
     }
 }
 
@@ -62,7 +62,7 @@ void listarTabela(int comAlta) {
     for (int i = 0; i < totalUtentes; i++) {
         int temAlta = (listaUtentes[i].estado == ALTA_MEDICA);
         if (temAlta == comAlta) {
-            printf("ID: %d | Nome: %s | Hora de Entrada: %02d:%02d | Estado: \n", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].hora, listaUtentes[i].minuto);
+            printf("ID: %d | Nome: %s | Hora de Entrada: %02d:%02d | Estado: ", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].hora, listaUtentes[i].minuto);
             imprimirEstado(listaUtentes[i].estado);
             printf("\n");
             contador++;

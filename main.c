@@ -53,7 +53,7 @@ void limparEcra(void) {
     system("cls");
 #else
     system("clear");
-#endif //isto foi apenas uma forma que arranjei por eu ter mac e yah
+#endif 
 }
 
 // Pausa ate o utilizador carregar numa tecla
