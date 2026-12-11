@@ -202,7 +202,7 @@ void medico (void) {
                         if (listaUtentes[i].estado == EM_CONSULTA ||
                             listaUtentes[i].estado == SALA_EMERGENCIA ||
                             listaUtentes[i].estado == SALA_OBSERVACAO) {
-                           printf("ID: %d | Nome: %s | Temp: %.1f | SpO2: %d | FC: %d | Estado: ", listaUtentes[i].id, listaUtentes[i].nome, listUtentes[i].temperatura, listaUtentes[i].spo2, listaUtentes[i].fc);
+                           printf("ID: %d | Nome: %s | Temp: %.1f | SpO2: %d | FC: %d | Estado: ", listaUtentes[i].id, listaUtentes[i].nome, listaUtentes[i].temperatura, listaUtentes[i].spo2, listaUtentes[i].fc);
                             imprimirEstado(listaUtentes[i].estado);
                             printf("\n");
                             contador++;

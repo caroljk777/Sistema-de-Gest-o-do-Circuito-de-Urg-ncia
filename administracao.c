@@ -50,7 +50,7 @@ void imprimirCanal(int canal) {
             printf("Iniciativa propria");
             break;
         default:
-            printf("Nao idetificado");
+            printf("Nao identificado");
     }
 }
 
