@@ -1,8 +1,8 @@
-//aqui é o perfil do medico
+//aqui e o perfil do medico
 
 #include "header.h"
 
-//FUNCAO- verficar se ha vaga para utente
+//FUNCAO- devolve quem esta em consulta, -1 se o medico estiver livre
 int procurarEmConsulta(void) {
     for (int i = 0; i < totalUtentes; i++) {
         if (listaUtentes[i].estado == EM_CONSULTA) {
@@ -11,15 +11,23 @@ int procurarEmConsulta(void) {
     }
     return -1;
 }
+
+// Devolve 1 se o utente a deve ser chamado antes do b. Criterios por ordem:
+// 1) menor cor (0 = vermelho ... 3 = verde, menor numero = mais urgente)
+// 2) referenciado (canal 1, 2 ou 3) antes de iniciativa propria (canal 4)
+// 3) admitido ha mais tempo (hora de admissao convertida em minutos)
 int temPrioridade(utente a, utente b) {
+    // 1.o criterio: gravidade
     if (a.cor != b.cor) {
         return a.cor < b.cor;
     }
+    // 2.o criterio: refA/refB valem 1 se for referenciado, 0 se for iniciativa propria
     int refA = (a.canal != 4);
     int refB = (b.canal != 4);
     if (refA != refB) {
         return refA > refB;
     }
+    // 3.o criterio: converte hora e minuto num unico numero para comparar
     int minA = a.hora * 60 + a.minuto;
     int minB = b.hora * 60 + b.minuto;
     return minA < minB;
@@ -29,7 +37,7 @@ void medico (void) {
     int opcao;
 
     do {
-        system("cls");
+        limparEcra();
         printf("\n**********************************************\n");
         printf("\n************** PERFIL MEDICO *****************\n");
         printf("\n**********************************************\n\n\n");
@@ -44,9 +52,12 @@ void medico (void) {
 
         switch(opcao) {
             case 1:
+                 // bloqueio de ocupacao: so chama outro utente se o medico estiver livre
                 if (procurarEmConsulta() != -1) {
                     printf("[ERRO]: O medico esta a atender um utente. De alta primeiro.\n");
                 } else {
+                    // melhor = posicao do melhor candidato ate agora (-1 = ainda nenhum).
+                    // Cada utente que aguarda consulta e comparado com o melhor atual; se tiver prioridade, passa a ser o melhor
                     int melhor = -1;
                     for (int i = 0; i < totalUtentes; i++) {
                         if (listaUtentes[i].estado == AGUARDA_CONSULTA) {
@@ -67,6 +78,7 @@ void medico (void) {
                         } while (listaUtentes[melhor].horaChamada < 0 || listaUtentes[melhor].horaChamada > 23 ||
                                  listaUtentes[melhor].minutoChamada < 0 || listaUtentes[melhor].minutoChamada > 59);
 
+                    // Em consulta: so a partir daqui o utente deixa de aguardar, e o medico fica ocupado
                         listaUtentes[melhor].estado = EM_CONSULTA;
                         printf("Utente chamado: %s (ID %d)\n", listaUtentes[melhor].nome, listaUtentes[melhor].id);
                     }
@@ -90,6 +102,7 @@ void medico (void) {
                         } while (listaUtentes[pos].horaAlta < 0 || listaUtentes[pos].horaAlta > 23 ||
                                  listaUtentes[pos].minutoAlta < 0 || listaUtentes[pos].minutoAlta > 59);
 
+                         // Alta da consulta: depois de ficar ALTA_MEDICA, procurarEmConsulta ja devolve -1 e o medico fica livre
                         listaUtentes[pos].estado = ALTA_MEDICA;
                         printf("Alta registada. Medico livre.\n");
                     }
@@ -110,6 +123,8 @@ void medico (void) {
                     if (contador == 0) {
                         printf("Nao ha utentes na sala de emergencia.\n");
                     } else {
+                        // Lista os utentes da sala; depois o medico escolhe um pelo ID (0 cancela)
+                        // encontrado = 1 se o ID escolhido existir e estiver mesmo nessa sala
                         int idEscolhido, encontrado = 0;
                         printf("\nID do utente a transferir para a Sala de Observacao (0 para cancelar): ");
                         idEscolhido = lerInteiro();
@@ -150,6 +165,8 @@ void medico (void) {
                     if (contador == 0) {
                         printf("Nao ha utentes na sala de observacao.\n");
                     } else {
+                        // Lista os utentes da sala; depois o medico escolhe um pelo ID (0 cancela)
+                        // encontrado = 1 se o ID escolhido existir e estiver mesmo nessa sala
                         int idEscolhido, encontrado = 0;
                         printf("\nID do utente a dar alta (0 para cancelar): ");
                         idEscolhido = lerInteiro();
@@ -178,6 +195,7 @@ void medico (void) {
                 break;
 
             case 5:
+            // Grelha de sinais vitais: so utentes sob responsabilidade do medico (consulta, emergencia, observacao)
                 {
                     int contador = 0;
                     for (int i = 0; i < totalUtentes; i++) {

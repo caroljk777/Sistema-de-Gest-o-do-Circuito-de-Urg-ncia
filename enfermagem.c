@@ -3,9 +3,11 @@
 // -1 = enfermeiro livre; senao guarda a posicao do utente que esta a atender
 int indiceEmTriagem = -1;
 
+
+//Chama para triagem o utente AGUARDA_TRIAGEM  que chegou primeiro   | Bloqueia se ja ha alguem em triagem ou se ha doentes na sala de emergencia
 void chamarProximo(void) {
-    int emergencia = 0;
-    int p = -1;
+    int emergencia = 0;          
+    int p = -1;                    // p = posicao do utente que espera ha mais tempo ( -1 = ainda nenhum)
 
     // Ha alguem na Sala de Emergencia?
     for (int i = 0; i < totalUtentes; i++) {
@@ -41,6 +43,8 @@ void chamarProximo(void) {
     }
 }
 
+
+// le e valida os sinais vitais do utente em triagem, atribui a cor e decide o estado seguinte ( vermelho -> emergencia; outros -> aguarda consulta)
 void registarSinaisVitais(void) {
     if (indiceEmTriagem == -1) {
         printf("\n[ERRO]: Nao ha nenhum utente em triagem. Chame um utente primeiro.\n");
@@ -78,7 +82,7 @@ void registarSinaisVitais(void) {
         } while (listaUtentes[p].horaTriagem < 0 || listaUtentes[p].horaTriagem > 23 ||
                  listaUtentes[p].minutoTriagem < 0 || listaUtentes[p].minutoTriagem > 59);
 
-        // Protocolo de Manchester (a ordem dos if e importante)
+        // Protocolo de Manchester (a ordem dos if e importante) ->o primeiro que for verdadeiro define a cor
         if (listaUtentes[p].spo2 < 90 || listaUtentes[p].fc > 130) {
             listaUtentes[p].cor = COR_VERMELHO;
             printf("\nPrioridade: VERMELHO (Emergente)\n");
@@ -108,6 +112,7 @@ void registarSinaisVitais(void) {
     }
 }
 
+//Mostrar os utentes AGUARDA_TRIAGEM por ordem de chegada. ordem[] guarda as posicoes do vetor e ordena com bubble
 void listarPorTriar(void) {
     int ordem[25];
     int n = 0;
@@ -135,14 +140,12 @@ void listarPorTriar(void) {
                 }
             }
         }
-
-        printf("\n%-6s %-12s %-30s %-6s %s\n", "Ordem", "ID", "Nome", "Idade", "Chegada");
-        printf("------------------------------------------------------------------------\n");
+        
         for (int i = 0; i < n; i++) {
             int k = ordem[i];
-            printf("%-6d %-12d %-30s %-6d %02d:%02d\n", i + 1, listaUtentes[k].id,
-                   listaUtentes[k].nome, listaUtentes[k].idade,
-                   listaUtentes[k].hora, listaUtentes[k].minuto);
+            printf("Ordem: %d | ID: %d | Nome: %s | Idade: %d | Chegada: %02d:%02d\n", i + 1, listaUtentes[k].id,
+                listaUtentes[k].nome, listaUtentes[k].idade,
+                listaUtentes[k].hora, listaUtentes[k].minuto);
         }
     }
 }
