@@ -30,7 +30,7 @@ void imprimirEstado(int estado) {
             printf("Sala Observacao");
             break;
         default:
-            printf("Nao indentificado");
+            printf("Nao identificado");
     }
 }
 
@@ -50,7 +50,7 @@ void imprimirCanal(int canal) {
             printf("Iniciativa propria");
             break;
         default:
-            printf("Nao indetificado");
+            printf("Nao idetificado");
     }
 }
 
