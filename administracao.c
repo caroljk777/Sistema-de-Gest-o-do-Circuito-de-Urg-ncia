@@ -1,6 +1,6 @@
 #include "header.h"
 
-// Vetor global com os utentes do turno (maximo 25: posições 0 a 24)
+// Vetor global com os utentes do turno (maximo 25: posicoes 0 a 24)
 // totalUtentes conta quantos ja foram admitidos e tambem a proxima posicao livre
 utente listaUtentes[25];
 int totalUtentes = 0;
@@ -34,7 +34,7 @@ void imprimirEstado(int estado) {
     }
 }
 
-//FUNCAO - escreve o texto do canal de providencia ("")
+//FUNCAO - escreve o texto do canal de proveniencia
 void imprimirCanal(int canal) {
     switch(canal) {
         case 1:
@@ -55,7 +55,7 @@ void imprimirCanal(int canal) {
 }
 
 
-//FUNCAO - comAlta = 0 -> lista untentes ativos (sem alta) | comAlta = 1 -> lista utentes com alta
+//FUNCAO - comAlta = 0 -> lista utentes ativos (sem alta) | comAlta = 1 -> lista utentes com alta
 void listarTabela(int comAlta) {
     int contador = 0;
 
@@ -133,38 +133,36 @@ void administracao(void) {
     int opcao;
 
     do {
-        limparEcra(); 
+        limparEcra();
         printf("\n**********************************************\n");
-        printf("\n**********************************************\n");
-        printf("\n*********** PERFIL ADMINISTRACAO *************\n");
-        printf("\n**********************************************\n");
-        printf("\n**********************************************\n\n\n");
+        printf("************ PERFIL ADMINISTRACAO ************\n");
+        printf("**********************************************\n\n");
         printf("1 - Admitir Novo Utente\n");
         printf("2 - Listar Utentes Ativos\n");
         printf("3 - Listar Utentes com Alta\n");
         printf("4 - Pesquisar por ID\n");
-        printf("5 - Pesquisar por Nome Completo\n");   
-        printf("0 - Voltar ao Menu Principal\n");      
+        printf("5 - Pesquisar por Nome Completo\n");
+        printf("0 - Voltar ao Menu Principal\n");
         printf("Escolha uma opcao: ");
-        opcao = lerInteiro();                                
+        opcao = lerInteiro();
 
         switch(opcao) {
             case 1:
-                printf("A abrir admissao de utente...\n");
-                // Vetor que guarda ate 25 utentes e o contador de quantos ja la estao -> 0 a 24 = 25 untentes
-                if (totalUtentes < 25) {                        
+                limparEcra();
+                // Vetor que guarda ate 25 utentes e o contador de quantos ja la estao -> 0 a 24 = 25 utentes
+                if (totalUtentes < 25) {
                     int novoId;
                     // Repete ate o ID ter os 9 digitos
                     do {
-                         printf("Digite o numero de utente do SNS (9 digitos): ");      
+                         printf("Digite o numero de utente do SNS (9 digitos): ");
                          novoId = lerInteiro();
                          if (novoId < 100000000 || novoId > 999999999) {
                             printf("[ERRO]: O numero tem de ter 9 digitos.\n");
                         }
                     } while (novoId < 100000000 || novoId > 999999999);
 
-                    //verificação se o ID já existe
-                    int repetido = 0;                                       
+                    //verificacao se o ID ja existe
+                    int repetido = 0;
                     for(int i = 0; i < totalUtentes; i++) {
                         if(listaUtentes[i].id == novoId) {
                             repetido = 1;
@@ -176,21 +174,19 @@ void administracao(void) {
                         listaUtentes[totalUtentes].id = novoId;
                         limparEcra();
                         printf("\n**********************************************\n");
-                        printf("\n**********************************************\n");
-                        printf("\n*********** Registo Utente *************\n");
-                        printf("\n**********************************************\n");
-                        printf("\n**********************************************\n");
+                        printf("*************** REGISTO UTENTE ***************\n");
+                        printf("**********************************************\n\n");
 
 
                         printf("Insira o Nome Completo :\n");
-                        scanf(" %99[^\n]", listaUtentes[totalUtentes].nome);     
+                        scanf(" %99[^\n]", listaUtentes[totalUtentes].nome);
                         limparBuffer();          // limparBuffer apaga o \n que o scanf deixou, para nao estragar a leitura seguinte
 
                         printf("Insira a idade do utente\n");
-                        listaUtentes[totalUtentes].idade = lerInteiro();       
+                        listaUtentes[totalUtentes].idade = lerInteiro();
                         while (listaUtentes[totalUtentes].idade < 0 || listaUtentes[totalUtentes].idade > 120){
                             printf("[ERRO]: Idade invalida. Digite novamente:\n");
-                            listaUtentes[totalUtentes].idade = lerInteiro();   
+                            listaUtentes[totalUtentes].idade = lerInteiro();
                         }
 
                         do {
@@ -201,12 +197,12 @@ void administracao(void) {
                             printf("3 - Referencia de medico do centro de saude\n");
                             printf("4 - Iniciativa propria\n");
                             printf("Escolha: ");
-                            listaUtentes[totalUtentes].canal = lerInteiro();   
+                            listaUtentes[totalUtentes].canal = lerInteiro();
                         } while (listaUtentes[totalUtentes].canal < 1 || listaUtentes[totalUtentes].canal > 4);
 
                         printf("Hora de admissao:\n");
                         lerHora(&listaUtentes[totalUtentes].hora, &listaUtentes[totalUtentes].minuto, 0, 0);
-                        
+
                         // Estado inicial obrigatorio; so aqui o utente passa a "existir" (totalUtentes++)
                         listaUtentes[totalUtentes].estado = AGUARDA_TRIAGEM;
                         totalUtentes++;
@@ -218,29 +214,31 @@ void administracao(void) {
                 pausar();
                 break;
             case 2:
-                printf("A listar utentes ativos...\n");
+                limparEcra();
                 listarTabela(0);
                 pausar();
                 break;
             case 3:
-                printf("A listar utentes com alta...\n");
+                limparEcra();
                 listarTabela(1);
                 pausar();
                 break;
             case 4:
+                limparEcra();
                 pesquisarPorId();
                 pausar();
                 break;
             case 5:
+                limparEcra();
                 pesquisarPorNome();
                 pausar();
                 break;
 
             case 0:
-               //aqui vai apenas voltar ao menu principal, esse é o motivo pelo qual n existe printf
+               //aqui vai apenas voltar ao menu principal, esse e o motivo pelo qual nao existe printf
                 break;
             default:
-                printf("Opcao invalida. Tente novamente.\n");
+                printf("[ERRO]: Opcao invalida. Tente novamente.\n");
                 pausar();
         }
     } while(opcao != 0);

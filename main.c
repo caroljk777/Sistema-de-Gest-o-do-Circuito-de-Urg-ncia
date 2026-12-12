@@ -65,7 +65,7 @@ float lerDecimal(void) {
         if (lidos == 2 && extra == '\n') {
             return valor;
         }
-        printf("ERRO: Introduza apenas um numero (use ponto, ex: 36.5): ");
+        printf("[ERRO]: Introduza apenas um numero (use ponto, ex: 36.5): ");
     }
 }
 
@@ -75,7 +75,7 @@ void limparEcra(void) {
     system("cls");
 #else
     system("clear");
-#endif 
+#endif
 }
 
 // Pausa ate o utilizador carregar numa tecla
@@ -89,6 +89,6 @@ void pausar(void) {
 }
 
 int main(void) {
-    menuPrincipal(); // Chama o menu que está no menuPrincipal.c
+    menuPrincipal(); // Chama o menu que esta no menuPrincipal.c
     return 0;
 }

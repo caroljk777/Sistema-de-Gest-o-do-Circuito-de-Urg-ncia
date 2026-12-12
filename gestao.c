@@ -138,8 +138,8 @@ void gestao(void) {
     do {
         limparEcra();
         printf("\n**********************************************\n");
-        printf("\n************** PERFIL GESTAO *****************\n");
-        printf("\n**********************************************\n\n\n");
+        printf("**************** PERFIL GESTAO ***************\n");
+        printf("**********************************************\n\n");
         printf("1 - Relatorio Estatistico Global\n");
         printf("2 - Analise Cronologica e Tempos de Espera\n");
         printf("0 - Voltar ao Menu Principal\n");
@@ -148,17 +148,19 @@ void gestao(void) {
 
         switch(opcao) {
             case 1:
+                limparEcra();
                 relatorioEstatistico();
                 pausar();
                 break;
             case 2:
+                limparEcra();
                 analiseCronologica();
                 pausar();
                 break;
             case 0:
                 break;
             default:
-                printf("Opcao invalida. Tente novamente.\n");
+                printf("[ERRO]: Opcao invalida. Tente novamente.\n");
                 pausar();
         }
     } while(opcao != 0);

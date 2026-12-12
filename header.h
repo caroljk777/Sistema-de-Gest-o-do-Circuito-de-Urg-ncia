@@ -54,11 +54,11 @@ int lerInteiro(void);
 float lerDecimal(void);
 void lerHora(int *hora, int *minuto, int horaMin, int minutoMin);
 
-void pausar(void);  
-void imprimirEstado(int estado);           // novo
-void mostrarFicha(utente u);   // novo
-void pesquisarPorId(void);     // novo
-void pesquisarPorNome(void);   // novo
+void pausar(void);
+void imprimirEstado(int estado);
+void mostrarFicha(utente u);
+void pesquisarPorId(void);
+void pesquisarPorNome(void);
 
 void menuPrincipal(void);
 void administracao(void);

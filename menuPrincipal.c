@@ -5,7 +5,9 @@ void menuPrincipal(void) {
 
     do {
         limparEcra();
-        printf("\n=== MENU PRINCIPAL ===\n");
+        printf("\n**********************************************\n");
+        printf("*************** MENU PRINCIPAL ***************\n");
+        printf("**********************************************\n\n");
         printf("1 - Administracao\n");
         printf("2 - Enfermagem\n");
         printf("3 - Medico\n");
@@ -30,7 +32,7 @@ void menuPrincipal(void) {
                 printf("Final de turno, a sair..\n");
                 break;
             default:
-                printf("Opcao invalida. Tente novamente.\n");
+                printf("[ERRO]: Opcao invalida. Tente novamente.\n");
                 pausar();
         }
     } while(opcao != 5);
