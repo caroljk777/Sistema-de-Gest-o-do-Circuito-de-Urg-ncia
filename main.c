@@ -27,6 +27,28 @@ int lerInteiro(void) {
     }
 }
 
+// Pede hora e minuto, validando 0-23 e 0-59.
+// A hora tem de ser igual ou posterior ao minimo (horaMin:minutoMin).
+// Se nao houver minimo, chamar com 0 e 0.
+void lerHora(int *hora, int *minuto, int horaMin, int minutoMin) {
+    int valido = 0;
+
+    while (valido == 0) {
+        printf("Hora (0-23): ");
+        *hora = lerInteiro();
+        printf("Minuto (0-59): ");
+        *minuto = lerInteiro();
+
+        if (*hora < 0 || *hora > 23 || *minuto < 0 || *minuto > 59) {
+            printf("[ERRO]: Hora invalida.\n");
+        } else if (*hora * 60 + *minuto < horaMin * 60 + minutoMin) {
+            printf("[ERRO]: A hora nao pode ser antes de %02d:%02d.\n", horaMin, minutoMin);
+        } else {
+            valido = 1;
+        }
+    }
+}
+
 // Le um decimal (usar ponto, ex: 36.5)
 float lerDecimal(void) {
     float valor;

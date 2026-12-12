@@ -73,14 +73,8 @@ void registarSinaisVitais(void) {
             listaUtentes[p].fc = lerInteiro();
         }
 
-        do {
-            printf("Hora de conclusao da triagem:\n");
-            printf("Hora (0-23): ");
-            listaUtentes[p].horaTriagem = lerInteiro();
-            printf("Minuto (0-59): ");
-            listaUtentes[p].minutoTriagem = lerInteiro();
-        } while (listaUtentes[p].horaTriagem < 0 || listaUtentes[p].horaTriagem > 23 ||
-                 listaUtentes[p].minutoTriagem < 0 || listaUtentes[p].minutoTriagem > 59);
+       printf("Hora de conclusao da triagem:\n");
+       lerHora(&listaUtentes[p].horaTriagem, &listaUtentes[p].minutoTriagem, listaUtentes[p].hora, listaUtentes[p].minuto);
 
         // Protocolo de Manchester (a ordem dos if e importante) ->o primeiro que for verdadeiro define a cor
         if (listaUtentes[p].spo2 < 90 || listaUtentes[p].fc > 130) {

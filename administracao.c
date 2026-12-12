@@ -204,13 +204,8 @@ void administracao(void) {
                             listaUtentes[totalUtentes].canal = lerInteiro();   
                         } while (listaUtentes[totalUtentes].canal < 1 || listaUtentes[totalUtentes].canal > 4);
 
-                        do{
-                            printf("Hora de admissao:\n");                     
-                            printf("Hora (0-23): ");                          
-                            listaUtentes[totalUtentes].hora = lerInteiro();    
-                            printf("Minuto (0-59): ");                         
-                            listaUtentes[totalUtentes].minuto = lerInteiro();  
-                        } while (listaUtentes[totalUtentes].hora < 0 || listaUtentes[totalUtentes].hora > 23 || listaUtentes[totalUtentes].minuto < 0 || listaUtentes[totalUtentes].minuto > 59);
+                        printf("Hora de admissao:\n");
+                        lerHora(&listaUtentes[totalUtentes].hora, &listaUtentes[totalUtentes].minuto, 0, 0);
                         
                         // Estado inicial obrigatorio; so aqui o utente passa a "existir" (totalUtentes++)
                         listaUtentes[totalUtentes].estado = AGUARDA_TRIAGEM;

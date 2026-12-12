@@ -52,6 +52,7 @@ void limparBuffer(void);
 void limparEcra(void);
 int lerInteiro(void);
 float lerDecimal(void);
+void lerHora(int *hora, int *minuto, int horaMin, int minutoMin);
 
 void pausar(void);  
 void imprimirEstado(int estado);           

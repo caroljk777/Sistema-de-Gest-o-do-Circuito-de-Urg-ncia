@@ -69,14 +69,8 @@ void medico (void) {
                     if (melhor == -1) {
                         printf("Nao ha utentes a aguardar consulta.\n");
                     } else {
-                        do {
-                            printf("Hora da chamada:\n");
-                            printf("Hora (0-23): ");
-                            listaUtentes[melhor].horaChamada = lerInteiro();
-                            printf("Minuto (0-59): ");
-                            listaUtentes[melhor].minutoChamada = lerInteiro();
-                        } while (listaUtentes[melhor].horaChamada < 0 || listaUtentes[melhor].horaChamada > 23 ||
-                                 listaUtentes[melhor].minutoChamada < 0 || listaUtentes[melhor].minutoChamada > 59);
+                        printf("Hora da chamada:\n");
+                        lerHora(&listaUtentes[melhor].horaChamada, &listaUtentes[melhor].minutoChamada, listaUtentes[melhor].horaTriagem, listaUtentes[melhor].minutoTriagem);
 
                     // Em consulta: so a partir daqui o utente deixa de aguardar, e o medico fica ocupado
                         listaUtentes[melhor].estado = EM_CONSULTA;
@@ -93,14 +87,8 @@ void medico (void) {
                         printf("Nao ha nenhum utente em consulta.\n");
                     } else {
                         printf("A dar alta a: %s\n", listaUtentes[pos].nome);
-                        do {
-                            printf("Hora da alta:\n");
-                            printf("Hora (0-23): ");
-                            listaUtentes[pos].horaAlta = lerInteiro();
-                            printf("Minuto (0-59): ");
-                            listaUtentes[pos].minutoAlta = lerInteiro();
-                        } while (listaUtentes[pos].horaAlta < 0 || listaUtentes[pos].horaAlta > 23 ||
-                                 listaUtentes[pos].minutoAlta < 0 || listaUtentes[pos].minutoAlta > 59);
+                        printf("Hora da alta:\n");
+                        lerHora(&listaUtentes[pos].horaAlta, &listaUtentes[pos].minutoAlta, listaUtentes[pos].horaChamada, listaUtentes[pos].minutoChamada);
 
                          // Alta da consulta: depois de ficar ALTA_MEDICA, procurarEmConsulta ja devolve -1 e o medico fica livre
                         listaUtentes[pos].estado = ALTA_MEDICA;
@@ -130,14 +118,8 @@ void medico (void) {
                         idEscolhido = lerInteiro();
                         for (int i = 0; i < totalUtentes && idEscolhido != 0; i++) {
                             if (listaUtentes[i].id == idEscolhido && listaUtentes[i].estado == SALA_EMERGENCIA) {
-                                do {
-                                    printf("Hora da transferencia:\n");
-                                    printf("Hora (0-23): ");
-                                    listaUtentes[i].horaObservacao = lerInteiro();
-                                    printf("Minuto (0-59): ");
-                                    listaUtentes[i].minutoObservacao = lerInteiro();
-                                } while (listaUtentes[i].horaObservacao < 0 || listaUtentes[i].horaObservacao > 23 ||
-                                         listaUtentes[i].minutoObservacao < 0 || listaUtentes[i].minutoObservacao > 59);
+                                printf("Hora da transferencia:\n");
+                                lerHora(&listaUtentes[i].horaObservacao, &listaUtentes[i].minutoObservacao, listaUtentes[i].horaEmergencia, listaUtentes[i].minutoEmergencia);
 
                                 listaUtentes[i].estado = SALA_OBSERVACAO;
                                 printf("Utente transferido para a Sala de Observacao.\n");
@@ -172,14 +154,8 @@ void medico (void) {
                         idEscolhido = lerInteiro();
                         for (int i = 0; i < totalUtentes && idEscolhido != 0; i++) {
                             if (listaUtentes[i].id == idEscolhido && listaUtentes[i].estado == SALA_OBSERVACAO) {
-                                do {
-                                    printf("Hora da alta:\n");
-                                    printf("Hora (0-23): ");
-                                    listaUtentes[i].horaAlta = lerInteiro();
-                                    printf("Minuto (0-59): ");
-                                    listaUtentes[i].minutoAlta = lerInteiro();
-                                } while (listaUtentes[i].horaAlta < 0 || listaUtentes[i].horaAlta > 23 ||
-                                         listaUtentes[i].minutoAlta < 0 || listaUtentes[i].minutoAlta > 59);
+                                printf("Hora da alta:\n");
+                                lerHora(&listaUtentes[i].horaAlta, &listaUtentes[i].minutoAlta, listaUtentes[i].horaObservacao, listaUtentes[i].minutoObservacao);
 
                                 listaUtentes[i].estado = ALTA_MEDICA;
                                 printf("Alta registada.\n");
