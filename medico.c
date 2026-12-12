@@ -39,8 +39,8 @@ void medico (void) {
     do {
         limparEcra();
         printf("\n**********************************************\n");
-        printf("\n************** PERFIL MEDICO *****************\n");
-        printf("\n**********************************************\n\n\n");
+        printf("**************** PERFIL MEDICO ***************\n");
+        printf("**********************************************\n\n");
         printf("1 - Chamar Proximo Utente\n");
         printf("2 - Dar Alta (Consulta)\n");
         printf("3 - Sala de Emergencia\n");
@@ -52,6 +52,7 @@ void medico (void) {
 
         switch(opcao) {
             case 1:
+                limparEcra();
                  // bloqueio de ocupacao: so chama outro utente se o medico estiver livre
                 if (procurarEmConsulta() != -1) {
                     printf("[ERRO]: O medico esta a atender um utente. De alta primeiro.\n");
@@ -82,6 +83,7 @@ void medico (void) {
 
             case 2:
                 {
+                    limparEcra();
                     int pos = procurarEmConsulta();
                     if (pos == -1) {
                         printf("Nao ha nenhum utente em consulta.\n");
@@ -100,6 +102,7 @@ void medico (void) {
 
             case 3:
                 {
+                    limparEcra();
                     int contador = 0;
                     for (int i = 0; i < totalUtentes; i++) {
                         if (listaUtentes[i].estado == SALA_EMERGENCIA) {
@@ -127,7 +130,7 @@ void medico (void) {
                             }
                         }
                         if (idEscolhido != 0 && encontrado == 0) {
-                            printf("ID invalido ou utente nao esta na sala de emergencia.\n");
+                            printf("[ERRO]: ID invalido ou utente nao esta na sala de emergencia.\n");
                         }
                     }
                 }
@@ -136,6 +139,7 @@ void medico (void) {
 
             case 4:
                 {
+                    limparEcra();
                     int contador = 0;
                     for (int i = 0; i < totalUtentes; i++) {
                         if (listaUtentes[i].estado == SALA_OBSERVACAO) {
@@ -163,7 +167,7 @@ void medico (void) {
                             }
                         }
                         if (idEscolhido != 0 && encontrado == 0) {
-                            printf("ID invalido ou utente nao esta na sala de observacao.\n");
+                            printf("[ERRO]: ID invalido ou utente nao esta na sala de observacao.\n");
                         }
                     }
                 }
@@ -173,6 +177,7 @@ void medico (void) {
             case 5:
             // Grelha de sinais vitais: so utentes sob responsabilidade do medico (consulta, emergencia, observacao)
                 {
+                    limparEcra();
                     int contador = 0;
                     for (int i = 0; i < totalUtentes; i++) {
                         if (listaUtentes[i].estado == EM_CONSULTA ||
@@ -195,7 +200,7 @@ void medico (void) {
                 break;
 
             default:
-                printf("Opcao invalida. Tente novamente.\n");
+                printf("[ERRO]: Opcao invalida. Tente novamente.\n");
                 pausar();
         }
     } while(opcao != 0);

@@ -6,7 +6,7 @@ int indiceEmTriagem = -1;
 
 //Chama para triagem o utente AGUARDA_TRIAGEM  que chegou primeiro   | Bloqueia se ja ha alguem em triagem ou se ha doentes na sala de emergencia
 void chamarProximo(void) {
-    int emergencia = 0;          
+    int emergencia = 0;
     int p = -1;                    // p = posicao do utente que espera ha mais tempo ( -1 = ainda nenhum)
 
     // Ha alguem na Sala de Emergencia?
@@ -31,7 +31,7 @@ void chamarProximo(void) {
         printf("\n[ERRO]: Ainda esta a atender %s. Conclua o registo clinico primeiro.\n",
                listaUtentes[indiceEmTriagem].nome);
     } else if (emergencia == 1) {
-        printf("\n[BLOQUEADO]: Ha doentes criticos na Sala de Emergencia. Preste-lhes apoio clinico primeiro.\n");
+        printf("\n[ERRO]: Ha doentes criticos na Sala de Emergencia. Preste-lhes apoio clinico primeiro.\n");
     } else if (p == -1) {
         printf("\nNao ha utentes a aguardar triagem.\n");
     } else {
@@ -73,8 +73,9 @@ void registarSinaisVitais(void) {
             listaUtentes[p].fc = lerInteiro();
         }
 
-       printf("Hora de conclusao da triagem:\n");
-       lerHora(&listaUtentes[p].horaTriagem, &listaUtentes[p].minutoTriagem, listaUtentes[p].hora, listaUtentes[p].minuto);
+        // a triagem nao pode terminar antes da admissao do utente
+        printf("Hora de conclusao da triagem:\n");
+        lerHora(&listaUtentes[p].horaTriagem, &listaUtentes[p].minutoTriagem, listaUtentes[p].hora, listaUtentes[p].minuto);
 
         // Protocolo de Manchester (a ordem dos if e importante) ->o primeiro que for verdadeiro define a cor
         if (listaUtentes[p].spo2 < 90 || listaUtentes[p].fc > 130) {
@@ -134,7 +135,7 @@ void listarPorTriar(void) {
                 }
             }
         }
-        
+
         for (int i = 0; i < n; i++) {
             int k = ordem[i];
             printf("Ordem: %d | ID: %d | Nome: %s | Idade: %d | Chegada: %02d:%02d\n", i + 1, listaUtentes[k].id,
@@ -150,7 +151,7 @@ void enfermagem(void) {
     do {
         limparEcra();
         printf("\n**********************************************\n");
-        printf("*********** PERFIL ENFERMAGEM ****************\n");
+        printf("************** PERFIL ENFERMAGEM *************\n");
         printf("**********************************************\n\n");
         printf("1 - Chamar Proximo Utente para Triagem\n");
         printf("2 - Registar Sinais Vitais\n");
@@ -178,7 +179,7 @@ void enfermagem(void) {
             case 0:
                 break;
             default:
-                printf("\nOpcao invalida. Tente novamente.\n");
+                printf("[ERRO]: Opcao invalida. Tente novamente.\n");
                 pausar();
         }
     } while (opcao != 0);
